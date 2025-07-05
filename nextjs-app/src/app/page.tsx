@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 export default function Home() {
   return (
@@ -18,6 +19,20 @@ export default function Home() {
           This is a minimal Next.js app, ready for deployment on your OVHcloud
           infrastructure.
         </p>
+        <div className="flex gap-6 mt-8">
+          <Link
+            href="/about"
+            className="px-4 py-2 rounded bg-blue-700 text-white hover:bg-blue-800 transition"
+          >
+            About
+          </Link>
+          <Link
+            href="/gallery"
+            className="px-4 py-2 rounded bg-blue-700 text-white hover:bg-blue-800 transition"
+          >
+            Gallery
+          </Link>
+        </div>
       </div>
     </div>
   );
