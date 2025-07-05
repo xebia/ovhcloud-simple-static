@@ -1,2 +1,11 @@
 backupcodes
+
+# Terraform state and backup files
+*.tfstate
+*.tfstate.*
+*.tfvars
 secrets.tfvars
+
+# Terraform provider and plugin files
+.terraform/
+.terraform.lock.hcl
