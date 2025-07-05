@@ -1,6 +1,4 @@
-# Root Makefile for orchestrating subproject Makefiles
-
-.PHONY: tf-init tf-plan tf-apply tf-destroy app-build app-dev
+.PHONY: tf-init tf-plan tf-apply tf-destroy app-install app-build app-dev
 
 tf-init:
 	make -C terraform init
@@ -13,6 +11,9 @@ tf-apply:
 
 tf-destroy:
 	make -C terraform destroy
+
+app-install:
+	make -C nextjs-app install
 
 app-build:
 	make -C nextjs-app build

@@ -1,4 +1,7 @@
-.PHONY: build dev
+.PHONY: install build dev
+
+install:
+	npm install
 
 build:
 	npm run build
