@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="120" height="48" viewBox="0 0 120 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="120" height="48" rx="12" fill="#1239B0"/>
+  <g>
+    <path d="M32.5 24c0-7.456 6.044-13.5 13.5-13.5s13.5 6.044 13.5 13.5-6.044 13.5-13.5 13.5-13.5-6.044-13.5-13.5zm13.5 10.5a10.5 10.5 0 1 0 0-21 10.5 10.5 0 0 0 0 21z" fill="#fff"/>
+    <text x="60" y="32" text-anchor="middle" fill="#fff" font-size="18" font-weight="bold" font-family="sans-serif">OVHcloud</text>
+  </g>
+</svg> 
