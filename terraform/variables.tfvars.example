@@ -1,0 +1,17 @@
+# OVH API Credentials
+# Get these from: https://api.ovh.com/createToken/
+ovh_application_key    = "your_application_key_here"
+ovh_application_secret = "your_application_secret_here"
+ovh_consumer_key       = "your_consumer_key_here"
+
+# OVH Public Cloud Project ID
+# Find this in your OVH Control Panel under Public Cloud
+project_id = "your_project_id_here"
+
+# SSH Public Key
+# Your public SSH key for server access
+ssh_public_key = "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQC..."
+
+# Domain name (optional)
+# Leave empty if you don't have a domain yet
+domain_name = "yourdomain.com" 
