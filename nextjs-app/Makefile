@@ -1,10 +1,7 @@
-.PHONY: build export dev
+.PHONY: build dev
 
 build:
 	npm run build
-
-export:
-	npm run export
 
 dev:
 	npm run dev 
