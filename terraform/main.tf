@@ -38,23 +38,22 @@ resource "ovh_cloud_project_user_s3_credential" "s3_creds" {
   user_id      = ovh_cloud_project_user.s3_user.id
 }
 
-resource "ovh_cloud_project_container" "bucket" {
-  service_name   = data.ovh_cloud_project.project.service_name
-  name           = var.bucket_name
-  region         = var.region
-  container_type = "public"
+resource "ovh_cloud_project_storage" "bucket" {
+  service_name = var.project_id
+  region_name  = var.region
+  name         = var.bucket_name
 }
 
 output "bucket_url" {
-  value = "https://${ovh_cloud_project_container.bucket.name}.s3.${var.region}.io.cloud.ovh.net"
+  value = "https://${var.bucket_name}.s3.${var.region}.io.cloud.ovh.net"
 }
 
 output "s3_access_key" {
-  value     = ovh_cloud_project_user_s3_credential.s3_creds.access
+  value     = ovh_cloud_project_user_s3_credential.s3_creds.access_key_id
   sensitive = true
 }
 
 output "s3_secret_key" {
-  value     = ovh_cloud_project_user_s3_credential.s3_creds.secret
+  value     = ovh_cloud_project_user_s3_credential.s3_creds.secret_access_key
   sensitive = true
 } 
