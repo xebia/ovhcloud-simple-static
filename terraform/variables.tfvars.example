@@ -1,3 +1,0 @@
-project_id      = "my-project-id"
-bucket_name     = "my-static-site"
-region          = "my-region"
