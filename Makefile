@@ -1,4 +1,4 @@
-.PHONY: tf-init tf-plan tf-apply tf-destroy app-install app-build app-dev
+.PHONY: tf-init tf-plan tf-apply tf-destroy app-install app-build app-dev deploy
 
 tf-init:
 	make -C terraform init
@@ -20,3 +20,6 @@ app-build:
 
 app-dev:
 	make -C nextjs-app dev 
+
+deploy:
+	sh upload-to-s3.sh
