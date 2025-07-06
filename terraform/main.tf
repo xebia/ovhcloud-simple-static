@@ -20,6 +20,11 @@ variable "consumer_key" {}
 variable "project_id" {}
 variable "bucket_name" {}
 variable "region" {}
+variable "cdn_cache_rules" {
+  description = "Cache rules for the CDN (optional)"
+  type        = list(map(string))
+  default     = []
+}
 
 # Use your existing Public Cloud project ID
 # You can find it in the OVHcloud Control Panel
@@ -44,8 +49,33 @@ resource "ovh_cloud_project_storage" "bucket" {
   name         = var.bucket_name
 }
 
+# CDN Configuration
+resource "ovh_cloud_project_cdn" "cdn" {
+  service_name = data.ovh_cloud_project.project.service_name
+  description  = "CDN for static site"
+  
+  # Point to the S3 bucket
+  origin {
+    type = "object-storage"
+    url  = "https://${var.bucket_name}.s3.${var.region}.io.cloud.ovh.net"
+  }
+
+  # Dynamic cache rules
+  dynamic "cache_rules" {
+    for_each = var.cdn_cache_rules
+    content {
+      pattern = cache_rules.value.pattern
+      ttl     = cache_rules.value.ttl
+    }
+  }
+}
+
 output "bucket_url" {
   value = "https://${var.bucket_name}.s3.${var.region}.io.cloud.ovh.net"
+}
+
+output "cdn_url" {
+  value = ovh_cloud_project_cdn.cdn.url
 }
 
 output "s3_access_key" {

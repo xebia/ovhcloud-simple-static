@@ -6,6 +6,7 @@ This project is an experiment for deploying a static Next.js app to OVHcloud Obj
 
 - Next.js app for the frontend
 - Terraform for managing OVHcloud resources
+- CDN for global content delivery and caching
 - Makefile for easy commands
 
 ## 🏢 Project Structure
@@ -35,6 +36,8 @@ The following steps will take you through a simple flow to set up and deploy a s
      ```
    - Get your API key from [OVH Cloud](https://www.ovh.com/manager/#/iam/api-keys)
    - Enter your OVHcloud API credentials in `terraform/secrets.tfvars`.
+   - CDN cache rules in `terraform/cdn_cache_rules.tf` if you want to customize caching behavior.
+   - The default CDN domain provided by OVHcloud will be shown in the Terraform outputs after deployment.
 
 2. **Initialize Terraform**
 
@@ -75,7 +78,8 @@ The following steps will take you through a simple flow to set up and deploy a s
    - In the OVHcloud Control Panel: Object Storage > ... > Make public
 
 8. **Access Your Site**
-   - Visit: `https://<bucket_name>.s3.<region>.io.cloud.ovh.net/index.html`
+   - Direct S3 URL: `https://<bucket_name>.s3.<region>.io.cloud.ovh.net/index.html`
+   - CDN URL: `https://<cdn-url>/index.html` (faster, globally distributed)
 
 ## 🧰 Makefile Commands
 
@@ -85,10 +89,25 @@ Run these from the project root:
 - `make tf-plan` – Preview Terraform changes
 - `make tf-apply` – Apply Terraform changes
 - `make tf-destroy` – Destroy all Terraform-managed resources
-- `make build` – Build the Next.js app
-- `make export` – Export the app as static files
-- `make dev` – Run the Next.js dev server
 - `make app-install` – Install Next.js dependencies
+- `make app-build` – Build the Next.js app
+- `make app-dev` – Run the Next.js dev server
+- `make deploy` – Deploy the application to OVHcloud Object Storage
+
+## 🛜 CDN purpose
+
+The CDN provides several advantages over serving directly from S3:
+
+- **Usual CDN advantages**: Content caching, DDos Protection, faster loading
+- **Content Mapping**: The CDN will map item with extensions to friendly urls: `/index.html` > `/`
+
+### Cache Rules
+
+The CDN is configured with optimized cache rules, which you can edit in `terraform/cdn_cache_rules.tf`. You can add, remove, or change rules in that file to fit your needs.
+
+### CDN Domain
+
+- OVHcloud will provide a default CDN domain for you (see Terraform outputs after deployment).
 
 ## 🤔 Why Not SST or Pulumi?
 
