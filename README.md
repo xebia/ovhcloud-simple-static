@@ -88,6 +88,7 @@ Run these from the project root:
 - `make app-install` – Install Next.js dependencies
 - `make app-build` – Build the Next.js app
 - `make app-dev` – Run the Next.js dev server
+- `make setup-profile` – Set up the AWS profile to deploy the app
 - `make deploy` – Deploy the application to OVHcloud Object Storage
 
 ## 🛜 CDN purpose
