@@ -58,28 +58,23 @@ The following steps will take you through a simple flow to set up and deploy a s
    make tf-apply  # Actually create the resources
    ```
 
-5. **Build and Export the Next.js App**
+5. **Build the (static) Next.js App**
 
    ```bash
-   make build
-   make export
+   make app-build
    ```
 
-6. **Deploy to OVHcloud (Manual)**
+6. **Setup OVHcloud AWS CLI profile for uploading**
 
-   - Use rclone to sync your static site:
-     ```bash
-     rclone sync nextjs-app/out ovh:<bucket_name> --progress --delete-excluded
-     ```
-   - (Configure rclone with your S3 credentials and endpoint.)
+   ```bash
+   make setup-profile
+   ```
 
-7. **Make Your Bucket Public**
+7. **Deploy to OVHcloud**
 
-   - In the OVHcloud Control Panel: Object Storage > ... > Make public
-
-8. **Access Your Site**
-   - Direct S3 URL: `https://<bucket_name>.s3.<region>.io.cloud.ovh.net/index.html`
-   - CDN URL: `https://<cdn-url>/index.html` (faster, globally distributed)
+   ```bash
+   make deploy
+   ```
 
 ## 🧰 Makefile Commands
 

@@ -20,11 +20,6 @@ variable "consumer_key" {}
 variable "project_id" {}
 variable "bucket_name" {}
 variable "region" {}
-variable "cdn_cache_rules" {
-  description = "Cache rules for the CDN (optional)"
-  type        = list(map(string))
-  default     = []
-}
 
 # Use your existing Public Cloud project ID
 # You can find it in the OVHcloud Control Panel
