@@ -23,6 +23,7 @@ This project is an experiment for deploying a static Next.js app to OVHcloud Obj
 
 - Node.js & npm ([official site](https://nodejs.org/) or [fnm on Homebrew](https://formulae.brew.sh/formula/fnm))
 - Terraform ([Homebrew](https://formulae.brew.sh/formula/terraform))
+- AWS CLI for uploading ([official site](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html))
 
 ## ⚡ Quickstart
 
